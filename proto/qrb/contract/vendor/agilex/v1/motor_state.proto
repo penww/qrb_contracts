@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.agilex.v1;
+
+// Mirrors ranger_msgs/MotorState of https://github.com/agilexrobotics/ranger_ros2.
+message MotorState {
+    int32 rpm          = 1;  // Motor speed in RPM.
+    float current      = 2;  // Motor current in A.
+    int32 pulse_count  = 3;  // Encoder pulse count.
+    float motor_angles = 4;  // Steering motor angle in rad.
+    float motor_speeds = 5;  // Wheel speed in m/s.
+}

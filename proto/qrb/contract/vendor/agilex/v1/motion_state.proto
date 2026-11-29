@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.agilex.v1;
+
+import "qrb/contract/common/v1/header.proto";
+
+// Mirrors ranger_msgs/MotionState of https://github.com/agilexrobotics/ranger_ros2.
+message MotionState {
+    qrb.contract.common.v1.Header header      = 1;
+    // MOTION_MODE_*: 0 dual Ackermann, 1 parallel, 2 spinning, 3 side slip.
+    uint32                        motion_mode = 2;
+}

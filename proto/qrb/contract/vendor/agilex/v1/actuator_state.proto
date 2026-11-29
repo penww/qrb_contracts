@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.agilex.v1;
+
+import "qrb/contract/vendor/agilex/v1/driver_state.proto";
+import "qrb/contract/vendor/agilex/v1/motor_state.proto";
+
+// Mirrors ranger_msgs/ActuatorState of https://github.com/agilexrobotics/ranger_ros2.
+message ActuatorState {
+    uint32      id     = 1;  // Actuator index.
+    MotorState  motor  = 2;
+    DriverState driver = 3;
+}

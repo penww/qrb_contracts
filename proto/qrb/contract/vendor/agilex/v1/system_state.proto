@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.agilex.v1;
+
+import "qrb/contract/common/v1/header.proto";
+
+// Mirrors ranger_msgs/SystemState of https://github.com/agilexrobotics/ranger_ros2.
+message SystemState {
+    qrb.contract.common.v1.Header header          = 1;
+    uint32                        vehicle_state   = 2;  // VEHICLE_STATE_*: 0 normal, 1 e-stop, 2 exception.
+    uint32                        control_mode    = 3;  // CONTROL_MODE_*: 0 RC, 1 CAN.
+    uint32                        error_code      = 4;  // Error bit field, 16 bits.
+    double                        battery_voltage = 5;  // Battery voltage in V.
+    uint32                        motion_mode     = 6;  // MOTION_MODE_*, see MotionState.
+}

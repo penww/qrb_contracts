@@ -39,6 +39,11 @@ qrb_contracts/
 │       │   ├── ImuDescriptor.hpp                 # ImuDescriptor
 │       │   ├── JointStateBufferDescriptor.hpp    # JointState_t & JointStateBufferDescriptor_t
 │       │   └── PointCloudDescriptor.hpp          # PointCloudDescriptor
+│       ├── Vendor/Agilex/                        # AgileX Ranger, namespace QRB::Memory::Vendor::Agilex
+│       │   ├── RangerTypes.hpp                   # Ranger value types and constants
+│       │   ├── SystemStateDescriptor.hpp         # RangerSystemStateDescriptor
+│       │   ├── MotionStateDescriptor.hpp         # RangerMotionStateDescriptor
+│       │   └── ActuatorStateArrayDescriptor.hpp  # RangerActuatorStateArrayDescriptor
 │       └── Vision/
 │           ├── ObjectDetectionDescriptor.hpp     # ObjectDetectionDescriptor (common base)
 │           ├── ObjectDetection2dDescriptor.hpp   # ObjectDetection2dDescriptor
@@ -73,6 +78,8 @@ qrb_contracts/
 │       │   ├── joint_state.proto
 │       │   ├── point_field.proto
 │       │   └── point_cloud2.proto
+│       ├── vendor/agilex/v1/                 # system_state, motion_state, motor_state,
+│       │                                     # driver_state, actuator_state, actuator_state_array
 │       └── vision/v1/
 │           ├── object_hypothesis.proto
 │           ├── object_hypothesis_with_pose.proto
@@ -103,6 +110,9 @@ QC::Memory::QCBufferDescriptorBase_t
     ├── QRB::Memory::ImuDescriptor_t                    (Sensor/ImuDescriptor.hpp)
     ├── QRB::Memory::JointStateBufferDescriptor_t       (Sensor/JointStateBufferDescriptor.hpp)
     ├── QRB::Memory::PointCloudDescriptor_t             (Sensor/PointCloudDescriptor.hpp)
+    ├── QRB::Memory::Vendor::Agilex::RangerSystemStateDescriptor_t         (Vendor/Agilex/SystemStateDescriptor.hpp)
+    ├── QRB::Memory::Vendor::Agilex::RangerMotionStateDescriptor_t         (Vendor/Agilex/MotionStateDescriptor.hpp)
+    ├── QRB::Memory::Vendor::Agilex::RangerActuatorStateArrayDescriptor_t  (Vendor/Agilex/ActuatorStateArrayDescriptor.hpp)
     └── QRB::Memory::ObjectDetectionDescriptor_t        (Vision/ObjectDetectionDescriptor.hpp, abstract)
         ├── QRB::Memory::ObjectDetection2dDescriptor_t  (Vision/ObjectDetection2dDescriptor.hpp)
         └── QRB::Memory::ObjectDetection3dDescriptor_t  (Vision/ObjectDetection3dDescriptor.hpp)
@@ -216,6 +226,13 @@ as `OdometryDescriptor_t` carries a `PoseWithCovariance_t`. Unmeasured values ar
 per-cell arrays and the `location` / `serial_number` strings are dynamic length,
 so the descriptor leaves them out; they stay empty when it is mapped to ROS.
 
+#### Vendor messages
+Messages of a robot or sensor vendor, not of ROS 2, go under `Vendor/<Vendor>/` and
+`vendor/<vendor>/v1/`; the namespace and the proto package follow the path, e.g.
+`QRB::Memory::Vendor::Agilex` and `qrb.contract.vendor.agilex.v1`. `Vendor/Agilex/`
+mirrors the `ranger_msgs` of [ranger_ros2](https://github.com/agilexrobotics/ranger_ros2)
+(`SystemState`, `MotionState`, `ActuatorStateArray`).
+
 #### `PointCloudDescriptor_t`
 Mirrors `sensor_msgs/PointCloud2`. The raw point data is stored in the DMA
 buffer (`pBuf`). Field layout is described by a fixed-size array of up to
@@ -310,6 +327,12 @@ code.
 | `sensor_msgs/Imu` | `sensor/v1/imu.proto` |
 | `sensor_msgs/JointState` | `sensor/v1/joint_state.proto` |
 | `sensor_msgs/PointCloud2` | `sensor/v1/point_cloud2.proto` |
+| `ranger_msgs/SystemState` | `vendor/agilex/v1/system_state.proto` |
+| `ranger_msgs/MotionState` | `vendor/agilex/v1/motion_state.proto` |
+| `ranger_msgs/MotorState` | `vendor/agilex/v1/motor_state.proto` |
+| `ranger_msgs/DriverState` | `vendor/agilex/v1/driver_state.proto` |
+| `ranger_msgs/ActuatorState` | `vendor/agilex/v1/actuator_state.proto` |
+| `ranger_msgs/ActuatorStateArray` | `vendor/agilex/v1/actuator_state_array.proto` |
 | `vision_msgs/ObjectHypothesis` | `vision/v1/object_hypothesis.proto` |
 | `vision_msgs/ObjectHypothesisWithPose` | `vision/v1/object_hypothesis_with_pose.proto` |
 | `vision_msgs/Point2D` | `vision/v1/point_2d.proto` |

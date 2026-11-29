@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.agilex.v1;
+
+// Mirrors ranger_msgs/DriverState of https://github.com/agilexrobotics/ranger_ros2.
+message DriverState {
+    float  driver_voltage     = 1;  // Driver input voltage in V.
+    float  driver_temperature = 2;  // Driver temperature in degC.
+    float  motor_temperature  = 3;  // Motor temperature in degC.
+    uint32 driver_state       = 4;  // Driver state bit field.
+}

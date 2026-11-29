@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package qrb.contract.vendor.agilex.v1;
+
+import "qrb/contract/common/v1/header.proto";
+import "qrb/contract/vendor/agilex/v1/actuator_state.proto";
+
+// Mirrors ranger_msgs/ActuatorStateArray of https://github.com/agilexrobotics/ranger_ros2.
+message ActuatorStateArray {
+    qrb.contract.common.v1.Header header = 1;
+    repeated ActuatorState        states = 2;  // Entry i is actuator i.
+}
