@@ -35,6 +35,7 @@ qrb_contracts/
 │       ├── Navigation/
 │       │   └── OdometryDescriptor.hpp            # OdometryDescriptor
 │       ├── Sensor/
+│       │   ├── BatteryStateDescriptor.hpp        # BatteryState_t & BatteryStateDescriptor_t
 │       │   ├── ImuDescriptor.hpp                 # ImuDescriptor
 │       │   ├── JointStateBufferDescriptor.hpp    # JointState_t & JointStateBufferDescriptor_t
 │       │   └── PointCloudDescriptor.hpp          # PointCloudDescriptor
@@ -67,6 +68,7 @@ qrb_contracts/
 │       ├── tf2/v1/
 │       │   └── tf_message.proto
 │       ├── sensor/v1/
+│       │   ├── battery_state.proto
 │       │   ├── imu.proto
 │       │   ├── joint_state.proto
 │       │   ├── point_field.proto
@@ -97,6 +99,7 @@ QC::Memory::QCBufferDescriptorBase_t
     ├── QRB::Memory::TFMessageDescriptor_t              (Geometry/TFMessageDescriptor.hpp)
     ├── QRB::Memory::Vector3Descriptor_t                (Geometry/Vector3Descriptor.hpp)
     ├── QRB::Memory::OdometryDescriptor_t               (Navigation/OdometryDescriptor.hpp)
+    ├── QRB::Memory::BatteryStateDescriptor_t           (Sensor/BatteryStateDescriptor.hpp)
     ├── QRB::Memory::ImuDescriptor_t                    (Sensor/ImuDescriptor.hpp)
     ├── QRB::Memory::JointStateBufferDescriptor_t       (Sensor/JointStateBufferDescriptor.hpp)
     ├── QRB::Memory::PointCloudDescriptor_t             (Sensor/PointCloudDescriptor.hpp)
@@ -205,6 +208,14 @@ independently missing measurements. `qrb_ros_adapter` supplies both conversion
 directions; conversion to HCM requires all three arrays for nonempty frames
 and rejects missing measurements rather than filling zeros.
 
+#### `BatteryStateDescriptor_t`
+Mirrors `sensor_msgs/BatteryState`. Carries one battery reading inline, a
+`BatteryState_t` (voltage, temperature, current, charge, capacities, percentage
+and the power supply status, health and technology) with a timestamp and frame,
+as `OdometryDescriptor_t` carries a `PoseWithCovariance_t`. Unmeasured values are NaN, as in ROS 2. The
+per-cell arrays and the `location` / `serial_number` strings are dynamic length,
+so the descriptor leaves them out; they stay empty when it is mapped to ROS.
+
 #### `PointCloudDescriptor_t`
 Mirrors `sensor_msgs/PointCloud2`. The raw point data is stored in the DMA
 buffer (`pBuf`). Field layout is described by a fixed-size array of up to
@@ -295,6 +306,7 @@ code.
 | `geometry_msgs/TwistStamped` | `geometry/v1/twist_stamped.proto` |
 | `nav_msgs/Odometry` | `nav/v1/odometry.proto` |
 | `sensor_msgs/PointField` | `sensor/v1/point_field.proto` |
+| `sensor_msgs/BatteryState` | `sensor/v1/battery_state.proto` |
 | `sensor_msgs/Imu` | `sensor/v1/imu.proto` |
 | `sensor_msgs/JointState` | `sensor/v1/joint_state.proto` |
 | `sensor_msgs/PointCloud2` | `sensor/v1/point_cloud2.proto` |

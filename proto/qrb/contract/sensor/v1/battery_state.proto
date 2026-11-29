@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package qrb.contract.sensor.v1;
+
+import "qrb/contract/common/v1/header.proto";
+
+// Mirrors sensor_msgs/BatteryState. The power supply fields hold the
+// POWER_SUPPLY_STATUS_* / POWER_SUPPLY_HEALTH_* / POWER_SUPPLY_TECHNOLOGY_* constants of the ROS 2
+// message as integers. An unmeasured float is NaN, as in ROS 2.
+message BatteryState {
+    qrb.contract.common.v1.Header header                  = 1;
+    float                         voltage                 = 2;   // Voltage in V.
+    float                         temperature             = 3;   // Temperature in degC.
+    float                         current                 = 4;   // Current in A, negative when discharging.
+    float                         charge                  = 5;   // Current charge in Ah.
+    float                         capacity                = 6;   // Last full capacity in Ah.
+    float                         design_capacity         = 7;   // Design capacity in Ah.
+    float                         percentage              = 8;   // Charge percentage.
+    uint32                        power_supply_status     = 9;
+    uint32                        power_supply_health     = 10;
+    uint32                        power_supply_technology = 11;
+    bool                          present                 = 12;
+    repeated float                cell_voltage            = 13;  // Per-cell voltages in V.
+    repeated float                cell_temperature        = 14;  // Per-cell temperatures in degC.
+    string                        location                = 15;
+    string                        serial_number           = 16;
+}
